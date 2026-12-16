@@ -528,37 +528,53 @@
                                 </button>
                             </div>
 
-                            <!-- Inputs for Bead 70 and Bead 80 -->
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <!-- Inputs for Bead 70, Bead 80, and Bead 90 -->
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
                                 <!-- เม็ดความดี 70 แต้ม -->
                                 <div class="bg-slate-900/90 p-2.5 rounded-lg border border-slate-800 focus-within:border-amber-500/80 transition">
-                                    <div class="flex items-center justify-between text-xs mb-1">
-                                        <label for="bead70Qty" class="font-semibold text-slate-200 flex items-center gap-1.5 cursor-pointer">
+                                    <div class="flex items-center justify-between gap-1 text-[11px] mb-1">
+                                        <label for="bead70Qty" class="font-semibold text-slate-200 flex items-center gap-1 cursor-pointer whitespace-nowrap">
                                             <span class="w-5 h-5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 text-[10px] font-black flex items-center justify-center shrink-0">+70</span>
                                             <span>เม็ด 70 แต้ม</span>
                                         </label>
-                                        <span class="text-[11px] text-amber-400 font-bold" id="bead70PointsDisplay">0 แต้ม</span>
+                                        <span class="text-[11px] text-amber-400 font-bold whitespace-nowrap" id="bead70PointsDisplay">0 แต้ม</span>
                                     </div>
                                     <div class="relative">
                                         <input type="number" id="bead70Qty" placeholder="0" min="0" step="1"
-                                            class="w-full bg-slate-950 border border-slate-700 rounded-lg py-1.5 px-3 text-white text-sm font-bold focus:outline-none focus:ring-1 focus:ring-amber-500 pr-12">
-                                        <span class="absolute right-3 top-2 text-xs font-medium text-slate-400">เม็ด</span>
+                                            class="w-full bg-slate-950 border border-slate-700 rounded-lg py-1.5 px-2.5 text-white text-sm font-bold focus:outline-none focus:ring-1 focus:ring-amber-500 pr-10">
+                                        <span class="absolute right-2.5 top-2 text-xs font-medium text-slate-400">เม็ด</span>
                                     </div>
                                 </div>
 
                                 <!-- เม็ดความดี 80 แต้ม -->
                                 <div class="bg-slate-900/90 p-2.5 rounded-lg border border-slate-800 focus-within:border-amber-500/80 transition">
-                                    <div class="flex items-center justify-between text-xs mb-1">
-                                        <label for="bead80Qty" class="font-semibold text-slate-200 flex items-center gap-1.5 cursor-pointer">
+                                    <div class="flex items-center justify-between gap-1 text-[11px] mb-1">
+                                        <label for="bead80Qty" class="font-semibold text-slate-200 flex items-center gap-1 cursor-pointer whitespace-nowrap">
                                             <span class="w-5 h-5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 text-[10px] font-black flex items-center justify-center shrink-0">+80</span>
                                             <span>เม็ด 80 แต้ม</span>
                                         </label>
-                                        <span class="text-[11px] text-amber-400 font-bold" id="bead80PointsDisplay">0 แต้ม</span>
+                                        <span class="text-[11px] text-amber-400 font-bold whitespace-nowrap" id="bead80PointsDisplay">0 แต้ม</span>
                                     </div>
                                     <div class="relative">
                                         <input type="number" id="bead80Qty" placeholder="0" min="0" step="1"
-                                            class="w-full bg-slate-950 border border-slate-700 rounded-lg py-1.5 px-3 text-white text-sm font-bold focus:outline-none focus:ring-1 focus:ring-amber-500 pr-12">
-                                        <span class="absolute right-3 top-2 text-xs font-medium text-slate-400">เม็ด</span>
+                                            class="w-full bg-slate-950 border border-slate-700 rounded-lg py-1.5 px-2.5 text-white text-sm font-bold focus:outline-none focus:ring-1 focus:ring-amber-500 pr-10">
+                                        <span class="absolute right-2.5 top-2 text-xs font-medium text-slate-400">เม็ด</span>
+                                    </div>
+                                </div>
+
+                                <!-- เม็ดความดี 90 แต้ม -->
+                                <div class="bg-slate-900/90 p-2.5 rounded-lg border border-slate-800 focus-within:border-amber-500/80 transition">
+                                    <div class="flex items-center justify-between gap-1 text-[11px] mb-1">
+                                        <label for="bead90Qty" class="font-semibold text-slate-200 flex items-center gap-1 cursor-pointer whitespace-nowrap">
+                                            <span class="w-5 h-5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 text-[10px] font-black flex items-center justify-center shrink-0">+90</span>
+                                            <span>เม็ด 90 แต้ม</span>
+                                        </label>
+                                        <span class="text-[11px] text-amber-400 font-bold whitespace-nowrap" id="bead90PointsDisplay">0 แต้ม</span>
+                                    </div>
+                                    <div class="relative">
+                                        <input type="number" id="bead90Qty" placeholder="0" min="0" step="1"
+                                            class="w-full bg-slate-950 border border-slate-700 rounded-lg py-1.5 px-2.5 text-white text-sm font-bold focus:outline-none focus:ring-1 focus:ring-amber-500 pr-10">
+                                        <span class="absolute right-2.5 top-2 text-xs font-medium text-slate-400">เม็ด</span>
                                     </div>
                                 </div>
                             </div>
@@ -1097,25 +1113,32 @@
             updateHonorBuyCalc();
         };
 
+        const HONOR_BEAD_VALUES = [70, 80, 90];
+
         // Calculate beads and update total points
         function updateBeadCalculations() {
-            const b70El = document.getElementById('bead70Qty');
-            const b80El = document.getElementById('bead80Qty');
             const basePEl = document.getElementById('baseHonorPoints');
-
-            const qty70 = parseFloat(b70El ? b70El.value : 0) || 0;
-            const qty80 = parseFloat(b80El ? b80El.value : 0) || 0;
             const basePts = parseFloat(basePEl ? basePEl.value : 0) || 0;
 
-            const pts70 = qty70 * 70;
-            const pts80 = qty80 * 80;
-            const totalBeadPts = pts70 + pts80;
+            let totalBeadPts = 0;
+            let hasAnyBead = false;
+            const formulaParts = [];
+            if (basePts > 0) formulaParts.push(`${formatNumber(basePts, 0)} เดิม`);
 
-            const b70Disp = document.getElementById('bead70PointsDisplay');
-            if (b70Disp) b70Disp.innerText = `${formatNumber(pts70, 0)} แต้ม`;
+            HONOR_BEAD_VALUES.forEach(val => {
+                const qtyEl = document.getElementById(`bead${val}Qty`);
+                const qty = parseFloat(qtyEl ? qtyEl.value : 0) || 0;
+                const pts = qty * val;
+                totalBeadPts += pts;
 
-            const b80Disp = document.getElementById('bead80PointsDisplay');
-            if (b80Disp) b80Disp.innerText = `${formatNumber(pts80, 0)} แต้ม`;
+                const dispEl = document.getElementById(`bead${val}PointsDisplay`);
+                if (dispEl) dispEl.innerText = `${formatNumber(pts, 0)} แต้ม`;
+
+                if (qty > 0) {
+                    hasAnyBead = true;
+                    formulaParts.push(`(${val}×${qty}=${formatNumber(pts, 0)})`);
+                }
+            });
 
             const totalBeadDisp = document.getElementById('beadTotalPointsDisplay');
             if (totalBeadDisp) totalBeadDisp.innerText = formatNumber(totalBeadPts, 0);
@@ -1124,17 +1147,10 @@
             const noticeEl = document.getElementById('sellFormulaNotice');
 
             // When beads or base points are provided, update sellInput and formula notice
-            if (qty70 > 0 || qty80 > 0 || basePts > 0) {
+            if (hasAnyBead || basePts > 0) {
                 const totalSellPts = basePts + totalBeadPts;
                 if (sellInput) sellInput.value = totalSellPts;
-
-                if (noticeEl) {
-                    const formulaParts = [];
-                    if (basePts > 0) formulaParts.push(`${formatNumber(basePts, 0)} เดิม`);
-                    if (qty70 > 0) formulaParts.push(`(70×${qty70}=${formatNumber(pts70, 0)})`);
-                    if (qty80 > 0) formulaParts.push(`(80×${qty80}=${formatNumber(pts80, 0)})`);
-                    noticeEl.innerText = `= ${formulaParts.join(' + ')}`;
-                }
+                if (noticeEl) noticeEl.innerText = `= ${formulaParts.join(' + ')}`;
             } else {
                 if (noticeEl) noticeEl.innerText = '';
             }
@@ -1144,19 +1160,18 @@
 
         // Clear honor beads
         window.clearHonorBeads = function() {
-            const b70 = document.getElementById('bead70Qty');
-            const b80 = document.getElementById('bead80Qty');
+            HONOR_BEAD_VALUES.forEach(val => {
+                const qtyEl = document.getElementById(`bead${val}Qty`);
+                if (qtyEl) qtyEl.value = '';
+                const dispEl = document.getElementById(`bead${val}PointsDisplay`);
+                if (dispEl) dispEl.innerText = '0 แต้ม';
+            });
+
             const baseP = document.getElementById('baseHonorPoints');
             const noticeEl = document.getElementById('sellFormulaNotice');
-            if (b70) b70.value = '';
-            if (b80) b80.value = '';
             if (baseP) baseP.value = '';
             if (noticeEl) noticeEl.innerText = '';
 
-            const bead70Disp = document.getElementById('bead70PointsDisplay');
-            if (bead70Disp) bead70Disp.innerText = '0 แต้ม';
-            const bead80Disp = document.getElementById('bead80PointsDisplay');
-            if (bead80Disp) bead80Disp.innerText = '0 แต้ม';
             const totalBeadDisp = document.getElementById('beadTotalPointsDisplay');
             if (totalBeadDisp) totalBeadDisp.innerText = '0';
 
@@ -1185,17 +1200,12 @@
             const thb = document.getElementById('honorSellResultThb').innerText;
             const price = document.getElementById('honorRatePrice').value;
             const base = formatNumber(parseFloat(document.getElementById('honorRateBase').value) || 1000, 0);
-            
-            const qty70 = parseFloat(document.getElementById('bead70Qty')?.value) || 0;
-            const qty80 = parseFloat(document.getElementById('bead80Qty')?.value) || 0;
-            let beadDetail = '';
-            if (qty70 > 0 && qty80 > 0) {
-                beadDetail = ` [เม็ด 70x${qty70}, เม็ด 80x${qty80}]`;
-            } else if (qty70 > 0) {
-                beadDetail = ` [เม็ด 70x${qty70}]`;
-            } else if (qty80 > 0) {
-                beadDetail = ` [เม็ด 80x${qty80}]`;
-            }
+
+            const beadDetails = HONOR_BEAD_VALUES
+                .map(val => ({ val, qty: parseFloat(document.getElementById(`bead${val}Qty`)?.value) || 0 }))
+                .filter(item => item.qty > 0)
+                .map(item => `เม็ด ${item.val}x${item.qty}`);
+            const beadDetail = beadDetails.length > 0 ? ` [${beadDetails.join(', ')}]` : '';
 
             const text = `[โยกัง] ขายค่าความดี ${pts} แต้ม${beadDetail} (เรท ${price}฿ / ${base} แต้ม) รวม = ${thb} บาท`;
 
@@ -1275,11 +1285,11 @@
             document.getElementById('newRateInput').addEventListener('input', updateCompare);
 
             // Event listeners for Honor Beads inputs
-            const bead70Input = document.getElementById('bead70Qty');
-            const bead80Input = document.getElementById('bead80Qty');
+            HONOR_BEAD_VALUES.forEach(val => {
+                const beadInput = document.getElementById(`bead${val}Qty`);
+                if (beadInput) beadInput.addEventListener('input', updateBeadCalculations);
+            });
             const baseHonorInput = document.getElementById('baseHonorPoints');
-            if (bead70Input) bead70Input.addEventListener('input', updateBeadCalculations);
-            if (bead80Input) bead80Input.addEventListener('input', updateBeadCalculations);
             if (baseHonorInput) baseHonorInput.addEventListener('input', updateBeadCalculations);
 
             // Event listeners for Honor Points inputs
