@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="th">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
@@ -15,7 +16,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <!-- FontAwesome for Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
+
     <script>
         tailwind.config = {
             theme: {
@@ -40,100 +41,129 @@
         html {
             scroll-behavior: smooth;
         }
+
         body {
             font-family: 'Kanit', sans-serif;
             background-color: #0b0f19;
             color: #f8fafc;
             -webkit-tap-highlight-color: transparent;
         }
+
         .glass-card {
             background: rgba(30, 41, 59, 0.75);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
             border: 1px solid rgba(255, 215, 0, 0.12);
         }
+
         .preset-btn.active {
             background-color: #d97706;
             color: #ffffff;
             border-color: #fbbf24;
             box-shadow: 0 0 14px rgba(245, 158, 11, 0.4);
         }
+
         .item-chip {
             transition: all 0.2s ease;
         }
+
         .item-chip:hover {
             border-color: #fbbf24;
             transform: translateY(-1px);
         }
+
         /* Mobile touch improvements & prevent iOS zoom */
         @media (max-width: 640px) {
-            input[type="number"], input[type="text"], select {
-                font-size: 16px !important; /* Prevents auto-zoom on iOS */
+
+            input[type="number"],
+            input[type="text"],
+            select {
+                font-size: 16px !important;
+                /* Prevents auto-zoom on iOS */
             }
         }
+
         .no-scrollbar::-webkit-scrollbar {
             display: none;
         }
+
         .no-scrollbar {
             -ms-overflow-style: none;
             scrollbar-width: none;
         }
+
         /* Custom scrollbar */
         ::-webkit-scrollbar {
             width: 6px;
             height: 6px;
         }
+
         ::-webkit-scrollbar-track {
             background: #0b0f19;
         }
+
         ::-webkit-scrollbar-thumb {
             background: #334155;
             border-radius: 4px;
         }
+
         ::-webkit-scrollbar-thumb:hover {
             background: #475569;
         }
     </style>
 </head>
+
 <body class="min-h-screen pb-12">
 
     <!-- Top Navigation Header -->
     <header class="border-b border-amber-500/20 bg-slate-900/95 sticky top-0 z-50 backdrop-blur-md">
-        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2.5 sm:py-3.5 flex flex-col lg:flex-row items-center justify-between gap-3 sm:gap-4">
+        <div
+            class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2.5 sm:py-3.5 flex flex-col lg:flex-row items-center justify-between gap-3 sm:gap-4">
             <div class="flex items-center space-x-2.5 sm:space-x-3 w-full lg:w-auto justify-between lg:justify-start">
                 <div class="flex items-center space-x-2.5 sm:space-x-3">
-                    <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-tr from-amber-500 via-orange-500 to-yellow-400 flex items-center justify-center shadow-lg shadow-amber-500/20 ring-2 ring-amber-400/30 shrink-0">
+                    <div
+                        class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-tr from-amber-500 via-orange-500 to-yellow-400 flex items-center justify-center shadow-lg shadow-amber-500/20 ring-2 ring-amber-400/30 shrink-0">
                         <i class="fa-solid font-bold fa-dragon text-slate-950 text-xl sm:text-2xl"></i>
                     </div>
                     <div>
-                        <h1 class="text-base sm:text-xl font-bold bg-gradient-to-r from-amber-300 via-yellow-200 to-white bg-clip-text text-transparent flex items-center gap-1.5 sm:gap-2 leading-tight">
+                        <h1
+                            class="text-base sm:text-xl font-bold bg-gradient-to-r from-amber-300 via-yellow-200 to-white bg-clip-text text-transparent flex items-center gap-1.5 sm:gap-2 leading-tight">
                             Yulgang Calculator
-                            <span class="text-[10px] sm:text-xs px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 font-normal">โยกัง</span>
+                            <span
+                                class="text-[10px] sm:text-xs px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 font-normal">โยกัง</span>
                         </h1>
-                        <p class="text-[11px] sm:text-xs text-slate-400 leading-tight">คำนวณเงิน M, ค่าความดี, ตั้งราคาขายไอเทม</p>
+                        <p class="text-[11px] sm:text-xs text-slate-400 leading-tight">คำนวณเงิน M, ค่าความดี,
+                            ตั้งราคาขายไอเทม</p>
                     </div>
                 </div>
             </div>
             <!-- Quick Navigation Menu with smooth horizontal swipe on mobile -->
-            <nav class="flex items-center gap-1.5 sm:gap-2 text-xs overflow-x-auto no-scrollbar w-full lg:w-auto py-1 px-0.5 -mx-0.5 scroll-smooth">
-                <a href="#m-rate-section" class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700 transition flex items-center gap-1.5 shrink-0 whitespace-nowrap active:scale-95 touch-manipulation">
+            <nav
+                class="flex items-center gap-1.5 sm:gap-2 text-xs overflow-x-auto no-scrollbar w-full lg:w-auto py-1 px-0.5 -mx-0.5 scroll-smooth">
+                <a href="#m-rate-section"
+                    class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700 transition flex items-center gap-1.5 shrink-0 whitespace-nowrap active:scale-95 touch-manipulation">
                     <i class="fa-solid fa-coins text-amber-400"></i>
                     <span>เรทเงิน M</span>
                 </a>
-                <a href="#item-calc-section" class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700 transition flex items-center gap-1.5 shrink-0 whitespace-nowrap active:scale-95 touch-manipulation">
+                <a href="#item-calc-section"
+                    class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700 transition flex items-center gap-1.5 shrink-0 whitespace-nowrap active:scale-95 touch-manipulation">
                     <i class="fa-solid fa-calculator text-blue-400"></i>
                     <span>แปลงเงิน & ไอเทม</span>
                 </a>
-                <a href="#honor-section" class="px-3 sm:px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-amber-500/25 via-orange-500/25 to-yellow-500/25 hover:from-amber-500/35 hover:to-orange-500/35 text-amber-300 border border-amber-400/50 shadow-md shadow-amber-500/10 transition flex items-center gap-1.5 shrink-0 whitespace-nowrap font-semibold active:scale-95 touch-manipulation">
+                <a href="#honor-section"
+                    class="px-3 sm:px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-amber-500/25 via-orange-500/25 to-yellow-500/25 hover:from-amber-500/35 hover:to-orange-500/35 text-amber-300 border border-amber-400/50 shadow-md shadow-amber-500/10 transition flex items-center gap-1.5 shrink-0 whitespace-nowrap font-semibold active:scale-95 touch-manipulation">
                     <i class="fa-solid fa-award text-amber-400"></i>
                     <span>เมนูค่าความดี</span>
-                    <span class="text-[9px] sm:text-[10px] bg-amber-500 text-slate-950 font-black px-1.5 py-0.2 rounded-full">NEW</span>
+                    <span
+                        class="text-[9px] sm:text-[10px] bg-amber-500 text-slate-950 font-black px-1.5 py-0.2 rounded-full">NEW</span>
                 </a>
-                <a href="#inflation-section" class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700 transition flex items-center gap-1.5 shrink-0 whitespace-nowrap active:scale-95 touch-manipulation">
+                <a href="#inflation-section"
+                    class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700 transition flex items-center gap-1.5 shrink-0 whitespace-nowrap active:scale-95 touch-manipulation">
                     <i class="fa-solid fa-chart-line text-emerald-400"></i>
                     <span>เทียบเงินเฟ้อ</span>
                 </a>
-                <a href="#reference-table-section" class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700 transition flex items-center gap-1.5 shrink-0 whitespace-nowrap active:scale-95 touch-manipulation">
+                <a href="#reference-table-section"
+                    class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700 transition flex items-center gap-1.5 shrink-0 whitespace-nowrap active:scale-95 touch-manipulation">
                     <i class="fa-solid fa-table-list text-purple-400"></i>
                     <span>ตารางราคา</span>
                 </a>
@@ -145,21 +175,24 @@
 
         <!-- SECTION 1: SETTINGS PANEL -->
         <section id="m-rate-section" class="glass-card rounded-2xl p-4 sm:p-6 shadow-xl relative overflow-hidden">
-            <div class="absolute -top-24 -right-24 w-60 h-60 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
-            
+            <div class="absolute -top-24 -right-24 w-60 h-60 bg-amber-500/10 rounded-full blur-3xl pointer-events-none">
+            </div>
+
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 mb-4 sm:mb-6">
                 <div>
                     <h2 class="text-base sm:text-lg font-semibold text-white flex items-center gap-2">
                         <i class="fa-solid fa-coins text-amber-400"></i>
                         ตั้งค่าอัตราแลกเปลี่ยนเงิน M โยกัง (1M = กี่บาท?)
                     </h2>
-                    <p class="text-xs sm:text-sm text-slate-400">เลือกราคาเรทเงิน M ปัจจุบันของคุณ เพื่ออัปเดตราคาตั้งขายไอเทมทั้งระบบ</p>
+                    <p class="text-xs sm:text-sm text-slate-400">เลือกราคาเรทเงิน M ปัจจุบันของคุณ
+                        เพื่ออัปเดตราคาตั้งขายไอเทมทั้งระบบ</p>
                 </div>
-                
+
                 <!-- Custom Input -->
-                <div class="flex items-center justify-between sm:justify-start space-x-2 bg-slate-900/90 p-1.5 rounded-xl border border-slate-700 focus-within:border-amber-500 transition-colors w-full sm:w-auto">
+                <div
+                    class="flex items-center justify-between sm:justify-start space-x-2 bg-slate-900/90 p-1.5 rounded-xl border border-slate-700 focus-within:border-amber-500 transition-colors w-full sm:w-auto">
                     <label for="customRate" class="text-xs text-slate-400 pl-2">เรทเงิน M:</label>
-                    <input type="number" id="customRate" value="25" min="0.1" step="0.5" 
+                    <input type="number" id="customRate" value="25" min="0.1" step="0.5"
                         class="w-20 sm:w-24 bg-slate-800 text-amber-400 font-bold text-center py-1.5 px-2 rounded-lg border border-slate-700 focus:outline-none focus:ring-2 focus:ring-amber-500 text-sm">
                     <span class="text-xs font-semibold text-slate-300 pr-2">บาท / 1M</span>
                 </div>
@@ -167,48 +200,59 @@
 
             <!-- Preset Buttons Grid: 4 cols on mobile, 8 on md -->
             <div class="grid grid-cols-4 sm:grid-cols-4 md:grid-cols-8 gap-1.5 sm:gap-2.5">
-                <button onclick="window.setRate(25)" class="preset-btn active py-2 sm:py-2.5 px-1 sm:px-3 rounded-xl border border-slate-700 bg-slate-800/80 hover:bg-slate-700 transition font-medium text-xs sm:text-sm flex flex-col items-center justify-center touch-manipulation active:scale-95">
+                <button onclick="window.setRate(25)"
+                    class="preset-btn active py-2 sm:py-2.5 px-1 sm:px-3 rounded-xl border border-slate-700 bg-slate-800/80 hover:bg-slate-700 transition font-medium text-xs sm:text-sm flex flex-col items-center justify-center touch-manipulation active:scale-95">
                     <span class="text-[10px] sm:text-xs text-slate-400">เรทปกติ</span>
                     <span class="font-bold">25 บาท</span>
                 </button>
-                <button onclick="window.setRate(24)" class="preset-btn py-2 sm:py-2.5 px-1 sm:px-3 rounded-xl border border-slate-700 bg-slate-800/80 hover:bg-slate-700 transition font-medium text-xs sm:text-sm flex flex-col items-center justify-center touch-manipulation active:scale-95">
+                <button onclick="window.setRate(24)"
+                    class="preset-btn py-2 sm:py-2.5 px-1 sm:px-3 rounded-xl border border-slate-700 bg-slate-800/80 hover:bg-slate-700 transition font-medium text-xs sm:text-sm flex flex-col items-center justify-center touch-manipulation active:scale-95">
                     <span class="text-[10px] sm:text-xs text-slate-400">เฟ้อเล็กน้อย</span>
                     <span class="font-bold">24 บาท</span>
                 </button>
-                <button onclick="window.setRate(23)" class="preset-btn py-2 sm:py-2.5 px-1 sm:px-3 rounded-xl border border-slate-700 bg-slate-800/80 hover:bg-slate-700 transition font-medium text-xs sm:text-sm flex flex-col items-center justify-center touch-manipulation active:scale-95">
+                <button onclick="window.setRate(23)"
+                    class="preset-btn py-2 sm:py-2.5 px-1 sm:px-3 rounded-xl border border-slate-700 bg-slate-800/80 hover:bg-slate-700 transition font-medium text-xs sm:text-sm flex flex-col items-center justify-center touch-manipulation active:scale-95">
                     <span class="text-[10px] sm:text-xs text-slate-400">เฟ้อเล็กน้อย</span>
                     <span class="font-bold">23 บาท</span>
                 </button>
-                <button onclick="window.setRate(22)" class="preset-btn py-2 sm:py-2.5 px-1 sm:px-3 rounded-xl border border-slate-700 bg-slate-800/80 hover:bg-slate-700 transition font-medium text-xs sm:text-sm flex flex-col items-center justify-center touch-manipulation active:scale-95">
+                <button onclick="window.setRate(22)"
+                    class="preset-btn py-2 sm:py-2.5 px-1 sm:px-3 rounded-xl border border-slate-700 bg-slate-800/80 hover:bg-slate-700 transition font-medium text-xs sm:text-sm flex flex-col items-center justify-center touch-manipulation active:scale-95">
                     <span class="text-[10px] sm:text-xs text-slate-400">เฟ้อปานกลาง</span>
                     <span class="font-bold">22 บาท</span>
                 </button>
-                <button onclick="window.setRate(21)" class="preset-btn py-2 sm:py-2.5 px-1 sm:px-3 rounded-xl border border-slate-700 bg-slate-800/80 hover:bg-slate-700 transition font-medium text-xs sm:text-sm flex flex-col items-center justify-center touch-manipulation active:scale-95">
+                <button onclick="window.setRate(21)"
+                    class="preset-btn py-2 sm:py-2.5 px-1 sm:px-3 rounded-xl border border-slate-700 bg-slate-800/80 hover:bg-slate-700 transition font-medium text-xs sm:text-sm flex flex-col items-center justify-center touch-manipulation active:scale-95">
                     <span class="text-[10px] sm:text-xs text-slate-400">เฟ้อปานกลาง</span>
                     <span class="font-bold">21 บาท</span>
                 </button>
-                <button onclick="window.setRate(20)" class="preset-btn py-2 sm:py-2.5 px-1 sm:px-3 rounded-xl border border-slate-700 bg-slate-800/80 hover:bg-slate-700 transition font-medium text-xs sm:text-sm flex flex-col items-center justify-center touch-manipulation active:scale-95">
+                <button onclick="window.setRate(20)"
+                    class="preset-btn py-2 sm:py-2.5 px-1 sm:px-3 rounded-xl border border-slate-700 bg-slate-800/80 hover:bg-slate-700 transition font-medium text-xs sm:text-sm flex flex-col items-center justify-center touch-manipulation active:scale-95">
                     <span class="text-[10px] sm:text-xs text-slate-400">เฟ้อหนัก</span>
                     <span class="font-bold">20 บาท</span>
                 </button>
-                <button onclick="window.setRate(15)" class="preset-btn py-2 sm:py-2.5 px-1 sm:px-3 rounded-xl border border-slate-700 bg-slate-800/80 hover:bg-slate-700 transition font-medium text-xs sm:text-sm flex flex-col items-center justify-center touch-manipulation active:scale-95">
+                <button onclick="window.setRate(15)"
+                    class="preset-btn py-2 sm:py-2.5 px-1 sm:px-3 rounded-xl border border-slate-700 bg-slate-800/80 hover:bg-slate-700 transition font-medium text-xs sm:text-sm flex flex-col items-center justify-center touch-manipulation active:scale-95">
                     <span class="text-[10px] sm:text-xs text-slate-400">เฟ้อรุนแรง</span>
                     <span class="font-bold">15 บาท</span>
                 </button>
-                <button onclick="window.setRate(10)" class="preset-btn py-2 sm:py-2.5 px-1 sm:px-3 rounded-xl border border-slate-700 bg-slate-800/80 hover:bg-slate-700 transition font-medium text-xs sm:text-sm flex flex-col items-center justify-center touch-manipulation active:scale-95">
+                <button onclick="window.setRate(10)"
+                    class="preset-btn py-2 sm:py-2.5 px-1 sm:px-3 rounded-xl border border-slate-700 bg-slate-800/80 hover:bg-slate-700 transition font-medium text-xs sm:text-sm flex flex-col items-center justify-center touch-manipulation active:scale-95">
                     <span class="text-[10px] sm:text-xs text-slate-400">เฟ้อวิกฤต</span>
                     <span class="font-bold">10 บาท</span>
                 </button>
             </div>
 
             <!-- Current Rate Summary Banner -->
-            <div class="mt-4 sm:mt-5 p-3 sm:p-4 rounded-xl bg-slate-900/80 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-4 text-xs sm:text-sm">
+            <div
+                class="mt-4 sm:mt-5 p-3 sm:p-4 rounded-xl bg-slate-900/80 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-4 text-xs sm:text-sm">
                 <div class="flex items-center space-x-2">
                     <i class="fa-solid fa-circle-info text-amber-400"></i>
-                    <span>เรทปัจจุบัน: <span class="font-bold text-white">1M = <span id="currentRateDisplay" class="text-amber-400">25</span> บาท</span></span>
+                    <span>เรทปัจจุบัน: <span class="font-bold text-white">1M = <span id="currentRateDisplay"
+                                class="text-amber-400">25</span> บาท</span></span>
                 </div>
                 <div class="flex flex-wrap items-center gap-2 sm:gap-4 text-xs sm:text-sm">
-                    <span>เงินจริง 1 บาท = <strong class="text-emerald-400" id="thbToOneUnitDisplay">40,000</strong> สลึง</span>
+                    <span>เงินจริง 1 บาท = <strong class="text-emerald-400" id="thbToOneUnitDisplay">40,000</strong>
+                        สลึง</span>
                     <span class="text-slate-600 hidden sm:inline">|</span>
                     <span>1,000,000 สลึง = <strong class="text-amber-400" id="oneMToThbDisplay">25</strong> บาท</span>
                 </div>
@@ -217,7 +261,7 @@
 
         <!-- SECTION 2: CALCULATORS GRID -->
         <div id="item-calc-section" class="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6">
-            
+
             <!-- CALCULATOR 1: THB -> In-Game Currency -->
             <div class="glass-card rounded-2xl p-4 sm:p-6 shadow-xl flex flex-col justify-between">
                 <div>
@@ -233,32 +277,49 @@
 
                     <div class="space-y-3 sm:space-y-4">
                         <div>
-                            <label class="block text-xs sm:text-sm font-medium text-slate-300 mb-1">จำนวนเงินจริง (บาท)</label>
+                            <label class="block text-xs sm:text-sm font-medium text-slate-300 mb-1">จำนวนเงินจริง
+                                (บาท)</label>
                             <div class="relative">
                                 <input type="number" id="thbInput" value="1" min="0" step="any"
                                     class="w-full bg-slate-900 border border-slate-700 rounded-xl py-2 px-3 sm:py-2.5 sm:px-4 text-white text-base sm:text-lg font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500 pr-12">
-                                <span class="absolute right-3.5 top-2.5 sm:top-3 text-xs sm:text-sm text-slate-400">บาท</span>
+                                <span
+                                    class="absolute right-3.5 top-2.5 sm:top-3 text-xs sm:text-sm text-slate-400">บาท</span>
                             </div>
                         </div>
 
                         <!-- Quick THB buttons -->
                         <div class="flex flex-wrap gap-1.5 pt-1">
-                            <button onclick="window.setThbInput(1)" class="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 rounded-lg text-xs text-slate-300 border border-slate-700 active:scale-95 touch-manipulation transition">1 บาท</button>
-                            <button onclick="window.setThbInput(2)" class="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 rounded-lg text-xs text-slate-300 border border-slate-700 active:scale-95 touch-manipulation transition">2 บาท</button>
-                            <button onclick="window.setThbInput(5)" class="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 rounded-lg text-xs text-slate-300 border border-slate-700 active:scale-95 touch-manipulation transition">5 บาท</button>
-                            <button onclick="window.setThbInput(10)" class="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 rounded-lg text-xs text-slate-300 border border-slate-700 active:scale-95 touch-manipulation transition">10 บาท</button>
-                            <button onclick="window.setThbInput(50)" class="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 rounded-lg text-xs text-slate-300 border border-slate-700 active:scale-95 touch-manipulation transition">50 บาท</button>
-                            <button onclick="window.setThbInput(100)" class="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 rounded-lg text-xs text-slate-300 border border-slate-700 active:scale-95 touch-manipulation transition">100 บาท</button>
+                            <button onclick="window.setThbInput(1)"
+                                class="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 rounded-lg text-xs text-slate-300 border border-slate-700 active:scale-95 touch-manipulation transition">1
+                                บาท</button>
+                            <button onclick="window.setThbInput(2)"
+                                class="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 rounded-lg text-xs text-slate-300 border border-slate-700 active:scale-95 touch-manipulation transition">2
+                                บาท</button>
+                            <button onclick="window.setThbInput(5)"
+                                class="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 rounded-lg text-xs text-slate-300 border border-slate-700 active:scale-95 touch-manipulation transition">5
+                                บาท</button>
+                            <button onclick="window.setThbInput(10)"
+                                class="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 rounded-lg text-xs text-slate-300 border border-slate-700 active:scale-95 touch-manipulation transition">10
+                                บาท</button>
+                            <button onclick="window.setThbInput(50)"
+                                class="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 rounded-lg text-xs text-slate-300 border border-slate-700 active:scale-95 touch-manipulation transition">50
+                                บาท</button>
+                            <button onclick="window.setThbInput(100)"
+                                class="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 rounded-lg text-xs text-slate-300 border border-slate-700 active:scale-95 touch-manipulation transition">100
+                                บาท</button>
                         </div>
                     </div>
                 </div>
 
                 <!-- Result Box -->
-                <div class="mt-4 sm:mt-6 p-3.5 sm:p-4 rounded-xl bg-slate-900/90 border border-slate-800 space-y-2.5 sm:space-y-3">
-                    <div class="text-[11px] sm:text-xs text-slate-400 uppercase tracking-wider font-semibold">ราคาที่ต้องตั้งในเกมโยกัง</div>
+                <div
+                    class="mt-4 sm:mt-6 p-3.5 sm:p-4 rounded-xl bg-slate-900/90 border border-slate-800 space-y-2.5 sm:space-y-3">
+                    <div class="text-[11px] sm:text-xs text-slate-400 uppercase tracking-wider font-semibold">
+                        ราคาที่ต้องตั้งในเกมโยกัง</div>
                     <div class="flex items-baseline justify-between">
                         <span class="text-slate-400 text-xs sm:text-sm">จำนวนสลึงเต็ม:</span>
-                        <span class="text-lg sm:text-xl font-extrabold text-emerald-400" id="calc1ResultUnits">80,000</span>
+                        <span class="text-lg sm:text-xl font-extrabold text-emerald-400"
+                            id="calc1ResultUnits">80,000</span>
                     </div>
                     <div class="flex items-baseline justify-between border-t border-slate-800 pt-2">
                         <span class="text-slate-400 text-xs sm:text-sm">หน่วย M (ล้าน):</span>
@@ -268,7 +329,8 @@
             </div>
 
             <!-- CALCULATOR NEW: Game Currency -> THB -->
-            <div class="glass-card rounded-2xl p-4 sm:p-6 shadow-xl flex flex-col justify-between border-t-2 border-t-emerald-500">
+            <div
+                class="glass-card rounded-2xl p-4 sm:p-6 shadow-xl flex flex-col justify-between border-t-2 border-t-emerald-500">
                 <div>
                     <div class="flex items-center space-x-3 mb-3 sm:mb-4">
                         <div class="p-2 sm:p-2.5 rounded-xl bg-emerald-500/20 text-emerald-400">
@@ -301,26 +363,36 @@
 
                         <!-- Quick M buttons -->
                         <div class="flex flex-wrap gap-1.5 pt-1">
-                            <button onclick="window.setGameMInput(0.08)" class="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 rounded-lg text-xs text-slate-300 border border-slate-700 active:scale-95 touch-manipulation transition">0.08M</button>
-                            <button onclick="window.setGameMInput(1)" class="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 rounded-lg text-xs text-slate-300 border border-slate-700 active:scale-95 touch-manipulation transition">1M</button>
-                            <button onclick="window.setGameMInput(5)" class="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 rounded-lg text-xs text-slate-300 border border-slate-700 active:scale-95 touch-manipulation transition">5M</button>
-                            <button onclick="window.setGameMInput(10)" class="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 rounded-lg text-xs text-slate-300 border border-slate-700 active:scale-95 touch-manipulation transition">10M</button>
-                            <button onclick="window.setGameMInput(50)" class="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 rounded-lg text-xs text-slate-300 border border-slate-700 active:scale-95 touch-manipulation transition">50M</button>
-                            <button onclick="window.setGameMInput(100)" class="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 rounded-lg text-xs text-slate-300 border border-slate-700 active:scale-95 touch-manipulation transition">100M</button>
+                            <button onclick="window.setGameMInput(0.08)"
+                                class="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 rounded-lg text-xs text-slate-300 border border-slate-700 active:scale-95 touch-manipulation transition">0.08M</button>
+                            <button onclick="window.setGameMInput(1)"
+                                class="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 rounded-lg text-xs text-slate-300 border border-slate-700 active:scale-95 touch-manipulation transition">1M</button>
+                            <button onclick="window.setGameMInput(5)"
+                                class="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 rounded-lg text-xs text-slate-300 border border-slate-700 active:scale-95 touch-manipulation transition">5M</button>
+                            <button onclick="window.setGameMInput(10)"
+                                class="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 rounded-lg text-xs text-slate-300 border border-slate-700 active:scale-95 touch-manipulation transition">10M</button>
+                            <button onclick="window.setGameMInput(50)"
+                                class="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 rounded-lg text-xs text-slate-300 border border-slate-700 active:scale-95 touch-manipulation transition">50M</button>
+                            <button onclick="window.setGameMInput(100)"
+                                class="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 rounded-lg text-xs text-slate-300 border border-slate-700 active:scale-95 touch-manipulation transition">100M</button>
                         </div>
                     </div>
                 </div>
 
                 <!-- Result Box -->
-                <div class="mt-4 sm:mt-6 p-3.5 sm:p-4 rounded-xl bg-slate-900/90 border border-emerald-500/40 space-y-2.5 sm:space-y-3">
-                    <div class="text-[11px] sm:text-xs text-emerald-400 uppercase tracking-wider font-semibold">คิดเป็นมูลค่าเงินจริง</div>
+                <div
+                    class="mt-4 sm:mt-6 p-3.5 sm:p-4 rounded-xl bg-slate-900/90 border border-emerald-500/40 space-y-2.5 sm:space-y-3">
+                    <div class="text-[11px] sm:text-xs text-emerald-400 uppercase tracking-wider font-semibold">
+                        คิดเป็นมูลค่าเงินจริง</div>
                     <div class="flex items-baseline justify-between">
                         <span class="text-slate-400 text-xs sm:text-sm">รวมเป็นเงินบาท:</span>
-                        <span class="text-xl sm:text-2xl font-extrabold text-emerald-400" id="gameToThbResult">25.00 บาท</span>
+                        <span class="text-xl sm:text-2xl font-extrabold text-emerald-400" id="gameToThbResult">25.00
+                            บาท</span>
                     </div>
                     <div class="flex items-baseline justify-between border-t border-slate-800 pt-2">
                         <span class="text-slate-400 text-xs sm:text-sm">ตามเรทปัจจุบัน:</span>
-                        <span class="text-xs sm:text-sm font-semibold text-amber-400" id="gameToThbRateDisplay">1M = 25 บาท</span>
+                        <span class="text-xs sm:text-sm font-semibold text-amber-400" id="gameToThbRateDisplay">1M = 25
+                            บาท</span>
                     </div>
                 </div>
             </div>
@@ -342,19 +414,24 @@
                     <div class="mb-3 sm:mb-4">
                         <label class="block text-xs text-slate-400 mb-1.5">ไอเทมยอดนิยมในโยกัง:</label>
                         <div class="flex flex-wrap gap-1.5">
-                            <button onclick="window.setYulgangItem('ลูกกวาดเหลือง', 2)" class="item-chip px-2.5 py-1 bg-slate-800 rounded-lg text-xs border border-amber-500/30 text-amber-300 active:scale-95 touch-manipulation">
+                            <button onclick="window.setYulgangItem('ลูกกวาดเหลือง', 2)"
+                                class="item-chip px-2.5 py-1 bg-slate-800 rounded-lg text-xs border border-amber-500/30 text-amber-300 active:scale-95 touch-manipulation">
                                 🍬 ลูกกวาดเหลือง (2฿)
                             </button>
-                            <button onclick="window.setYulgangItem('ลูกกวาดฟ้า', 3)" class="item-chip px-2.5 py-1 bg-slate-800 rounded-lg text-xs border border-amber-500/30 text-sky-300 active:scale-95 touch-manipulation">
+                            <button onclick="window.setYulgangItem('ลูกกวาดฟ้า', 3)"
+                                class="item-chip px-2.5 py-1 bg-slate-800 rounded-lg text-xs border border-amber-500/30 text-sky-300 active:scale-95 touch-manipulation">
                                 🍬 ลูกกวาดฟ้า (3฿)
                             </button>
-                            <button onclick="window.setYulgangItem('ยาครอบเซียน 1 วัน', 15)" class="item-chip px-2.5 py-1 bg-slate-800 rounded-lg text-xs border border-amber-500/30 text-emerald-300 active:scale-95 touch-manipulation">
+                            <button onclick="window.setYulgangItem('ยาครอบเซียน 1 วัน', 15)"
+                                class="item-chip px-2.5 py-1 bg-slate-800 rounded-lg text-xs border border-amber-500/30 text-emerald-300 active:scale-95 touch-manipulation">
                                 💊 ยาครอบเซียน (15฿)
                             </button>
-                            <button onclick="window.setYulgangItem('ยาเม็ดวิเศษ', 10)" class="item-chip px-2.5 py-1 bg-slate-800 rounded-lg text-xs border border-amber-500/30 text-purple-300 active:scale-95 touch-manipulation">
+                            <button onclick="window.setYulgangItem('ยาเม็ดวิเศษ', 10)"
+                                class="item-chip px-2.5 py-1 bg-slate-800 rounded-lg text-xs border border-amber-500/30 text-purple-300 active:scale-95 touch-manipulation">
                                 💊 ยาเม็ดวิเศษ (10฿)
                             </button>
-                            <button onclick="window.setYulgangItem('หินวิญญาณ', 5)" class="item-chip px-2.5 py-1 bg-slate-800 rounded-lg text-xs border border-amber-500/30 text-rose-300 active:scale-95 touch-manipulation">
+                            <button onclick="window.setYulgangItem('หินวิญญาณ', 5)"
+                                class="item-chip px-2.5 py-1 bg-slate-800 rounded-lg text-xs border border-amber-500/30 text-rose-300 active:scale-95 touch-manipulation">
                                 💎 หินวิญญาณ (5฿)
                             </button>
                         </div>
@@ -363,7 +440,8 @@
                     <div class="space-y-3">
                         <div>
                             <label class="block text-xs text-slate-400 mb-1">ชื่อไอเทม</label>
-                            <input type="text" id="itemNameInput" value="ลูกกวาดเหลือง" placeholder="เช่น ลูกกวาดเหลือง, ยาครอบเซียน"
+                            <input type="text" id="itemNameInput" value="ลูกกวาดเหลือง"
+                                placeholder="เช่น ลูกกวาดเหลือง, ยาครอบเซียน"
                                 class="w-full bg-slate-900 border border-slate-700 rounded-xl py-2 px-3 text-white text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
                         </div>
                         <div class="grid grid-cols-2 gap-2.5 sm:gap-3">
@@ -382,18 +460,23 @@
                 </div>
 
                 <!-- Result Box -->
-                <div class="mt-4 sm:mt-6 p-3.5 sm:p-4 rounded-xl bg-slate-900/90 border border-amber-500/40 space-y-2.5 sm:space-y-3">
+                <div
+                    class="mt-4 sm:mt-6 p-3.5 sm:p-4 rounded-xl bg-slate-900/90 border border-amber-500/40 space-y-2.5 sm:space-y-3">
                     <div class="flex justify-between items-center">
-                        <span class="text-[11px] sm:text-xs text-amber-400 font-semibold uppercase tracking-wider">ราคาตั้งขายในเกม</span>
-                        <span class="text-xs text-slate-400 truncate max-w-[120px]" id="itemNameDisplay">ลูกกวาดเหลือง (1 ชิ้น)</span>
+                        <span
+                            class="text-[11px] sm:text-xs text-amber-400 font-semibold uppercase tracking-wider">ราคาตั้งขายในเกม</span>
+                        <span class="text-xs text-slate-400 truncate max-w-[120px]" id="itemNameDisplay">ลูกกวาดเหลือง
+                            (1 ชิ้น)</span>
                     </div>
                     <div class="flex items-baseline justify-between">
                         <span class="text-slate-400 text-xs sm:text-sm">ต่อ 1 ชิ้น:</span>
-                        <span class="text-base sm:text-lg font-bold text-amber-400" id="itemUnitPriceDisplay">80,000 (0.08 M)</span>
+                        <span class="text-base sm:text-lg font-bold text-amber-400" id="itemUnitPriceDisplay">80,000
+                            (0.08 M)</span>
                     </div>
                     <div class="flex items-baseline justify-between border-t border-slate-800 pt-2">
                         <span class="text-slate-400 text-xs sm:text-sm">ราคารวมตั้งขาย:</span>
-                        <span class="text-lg sm:text-xl font-extrabold text-emerald-400" id="itemTotalPriceDisplay">80,000 (0.08 M)</span>
+                        <span class="text-lg sm:text-xl font-extrabold text-emerald-400"
+                            id="itemTotalPriceDisplay">80,000 (0.08 M)</span>
                     </div>
                 </div>
             </div>
@@ -401,21 +484,27 @@
         </div>
 
         <!-- SECTION: HONOR POINTS CALCULATOR (ระบบคำนวณค่าความดี) -->
-        <section id="honor-section" class="glass-card rounded-2xl p-4 sm:p-6 shadow-2xl border-2 border-amber-500/40 relative overflow-hidden">
+        <section id="honor-section"
+            class="glass-card rounded-2xl p-4 sm:p-6 shadow-2xl border-2 border-amber-500/40 relative overflow-hidden">
             <!-- Glow background decor -->
-            <div class="absolute -top-32 -right-32 w-80 h-80 bg-amber-500/15 rounded-full blur-3xl pointer-events-none"></div>
-            <div class="absolute -bottom-32 -left-32 w-80 h-80 bg-yellow-500/10 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -top-32 -right-32 w-80 h-80 bg-amber-500/15 rounded-full blur-3xl pointer-events-none">
+            </div>
+            <div
+                class="absolute -bottom-32 -left-32 w-80 h-80 bg-yellow-500/10 rounded-full blur-3xl pointer-events-none">
+            </div>
 
             <!-- Header -->
             <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5 sm:mb-6 relative z-10">
                 <div>
                     <div class="flex items-center gap-2 mb-1">
-                        <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40 flex items-center gap-1.5">
+                        <span
+                            class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40 flex items-center gap-1.5">
                             <i class="fa-solid fa-sparkles text-amber-400"></i> ฟีเจอร์ใหม่
                         </span>
                         <span class="text-xs text-slate-400">ระบบคำนวณโยกัง</span>
                     </div>
-                    <h2 class="text-lg sm:text-2xl font-bold bg-gradient-to-r from-amber-300 via-yellow-200 to-white bg-clip-text text-transparent flex items-center gap-2">
+                    <h2
+                        class="text-lg sm:text-2xl font-bold bg-gradient-to-r from-amber-300 via-yellow-200 to-white bg-clip-text text-transparent flex items-center gap-2">
                         <i class="fa-solid fa-award text-amber-400 shrink-0"></i>
                         <span>ระบบคำนวณอัตราแลกเปลี่ยน "ค่าความดี" (Honor Points)</span>
                     </h2>
@@ -431,7 +520,8 @@
                         <span class="text-emerald-400 font-semibold" id="honorSummaryRate">1,000 แต้ม = 60.00 บาท</span>
                     </div>
                     <div class="text-xs text-slate-300">
-                        ตกหน่วยละ <strong class="text-amber-400 text-sm" id="honorPerPointDisp">0.0600</strong> บาท / 1 แต้มความดี
+                        ตกหน่วยละ <strong class="text-amber-400 text-sm" id="honorPerPointDisp">0.0600</strong> บาท / 1
+                        แต้มความดี
                     </div>
                 </div>
             </div>
@@ -443,10 +533,11 @@
                         <span class="text-xs sm:text-sm font-semibold text-slate-200 flex items-center gap-2">
                             <i class="fa-solid fa-sliders text-amber-400"></i> กำหนดเรทอัตราแลกเปลี่ยน:
                         </span>
-                        
+
                         <div class="flex items-center gap-2 w-full sm:w-auto">
                             <!-- Rate Base Points Input -->
-                            <div class="flex items-center space-x-1.5 bg-slate-950 px-2.5 py-1.5 rounded-lg border border-slate-700 focus-within:border-amber-500 transition flex-1 sm:flex-initial">
+                            <div
+                                class="flex items-center space-x-1.5 bg-slate-950 px-2.5 py-1.5 rounded-lg border border-slate-700 focus-within:border-amber-500 transition flex-1 sm:flex-initial">
                                 <span class="text-xs text-slate-400">จำนวน:</span>
                                 <input type="number" id="honorRateBase" value="1000" min="1" step="100"
                                     class="w-full sm:w-20 bg-transparent text-amber-300 font-bold text-center text-sm focus:outline-none">
@@ -456,7 +547,8 @@
                             <span class="text-slate-500 font-bold text-sm sm:text-base">=</span>
 
                             <!-- Rate Price THB Input -->
-                            <div class="flex items-center space-x-1.5 bg-slate-950 px-2.5 py-1.5 rounded-lg border border-slate-700 focus-within:border-amber-500 transition flex-1 sm:flex-initial">
+                            <div
+                                class="flex items-center space-x-1.5 bg-slate-950 px-2.5 py-1.5 rounded-lg border border-slate-700 focus-within:border-amber-500 transition flex-1 sm:flex-initial">
                                 <span class="text-xs text-slate-400">ราคา:</span>
                                 <input type="number" id="honorRatePrice" value="60" min="0.1" step="any"
                                     class="w-full sm:w-20 bg-transparent text-emerald-400 font-bold text-center text-sm focus:outline-none">
@@ -468,19 +560,24 @@
                     <!-- Preset Rate Buttons -->
                     <div class="flex items-center gap-1 sm:gap-1.5 overflow-x-auto no-scrollbar py-0.5">
                         <span class="text-xs text-slate-400 shrink-0 mr-1">เรทยอดนิยม:</span>
-                        <button onclick="window.setHonorPreset(50, 1000)" data-price="50" class="honor-preset-btn px-2.5 py-1 rounded-lg text-xs font-medium border border-slate-700 bg-slate-800 hover:bg-slate-700 active:scale-95 touch-manipulation transition shrink-0">
+                        <button onclick="window.setHonorPreset(50, 1000)" data-price="50"
+                            class="honor-preset-btn px-2.5 py-1 rounded-lg text-xs font-medium border border-slate-700 bg-slate-800 hover:bg-slate-700 active:scale-95 touch-manipulation transition shrink-0">
                             50฿ / 1k
                         </button>
-                        <button onclick="window.setHonorPreset(55, 1000)" data-price="55" class="honor-preset-btn px-2.5 py-1 rounded-lg text-xs font-medium border border-slate-700 bg-slate-800 hover:bg-slate-700 active:scale-95 touch-manipulation transition shrink-0">
+                        <button onclick="window.setHonorPreset(55, 1000)" data-price="55"
+                            class="honor-preset-btn px-2.5 py-1 rounded-lg text-xs font-medium border border-slate-700 bg-slate-800 hover:bg-slate-700 active:scale-95 touch-manipulation transition shrink-0">
                             55฿ / 1k
                         </button>
-                        <button onclick="window.setHonorPreset(60, 1000)" data-price="60" class="honor-preset-btn px-2.5 py-1 rounded-lg text-xs font-bold border border-amber-400 bg-amber-500/20 text-amber-300 shadow-sm active:scale-95 touch-manipulation transition shrink-0">
+                        <button onclick="window.setHonorPreset(60, 1000)" data-price="60"
+                            class="honor-preset-btn px-2.5 py-1 rounded-lg text-xs font-bold border border-amber-400 bg-amber-500/20 text-amber-300 shadow-sm active:scale-95 touch-manipulation transition shrink-0">
                             60฿ / 1k (แนะนำ)
                         </button>
-                        <button onclick="window.setHonorPreset(65, 1000)" data-price="65" class="honor-preset-btn px-2.5 py-1 rounded-lg text-xs font-medium border border-slate-700 bg-slate-800 hover:bg-slate-700 active:scale-95 touch-manipulation transition shrink-0">
+                        <button onclick="window.setHonorPreset(65, 1000)" data-price="65"
+                            class="honor-preset-btn px-2.5 py-1 rounded-lg text-xs font-medium border border-slate-700 bg-slate-800 hover:bg-slate-700 active:scale-95 touch-manipulation transition shrink-0">
                             65฿ / 1k
                         </button>
-                        <button onclick="window.setHonorPreset(70, 1000)" data-price="70" class="honor-preset-btn px-2.5 py-1 rounded-lg text-xs font-medium border border-slate-700 bg-slate-800 hover:bg-slate-700 active:scale-95 touch-manipulation transition shrink-0">
+                        <button onclick="window.setHonorPreset(70, 1000)" data-price="70"
+                            class="honor-preset-btn px-2.5 py-1 rounded-lg text-xs font-medium border border-slate-700 bg-slate-800 hover:bg-slate-700 active:scale-95 touch-manipulation transition shrink-0">
                             70฿ / 1k
                         </button>
                     </div>
@@ -491,11 +588,13 @@
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 relative z-10">
 
                 <!-- CALCULATOR A: SELL HONOR POINTS (แปลงค่าความดี ➔ เงินบาท) -->
-                <div class="bg-slate-900/90 rounded-2xl p-4 sm:p-5 border border-amber-500/30 flex flex-col justify-between shadow-xl">
+                <div
+                    class="bg-slate-900/90 rounded-2xl p-4 sm:p-5 border border-amber-500/30 flex flex-col justify-between shadow-xl">
                     <div>
                         <div class="flex items-center justify-between mb-4">
                             <div class="flex items-center space-x-3">
-                                <div class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center font-bold text-lg border border-amber-500/30 shrink-0">
+                                <div
+                                    class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center font-bold text-lg border border-amber-500/30 shrink-0">
                                     <i class="fa-solid fa-coins"></i>
                                 </div>
                                 <div>
@@ -505,20 +604,24 @@
                                     <p class="text-xs text-slate-400">คำนวณจำนวนเงินจริงที่ได้รับเมื่อขายแต้มความดี</p>
                                 </div>
                             </div>
-                            <span class="text-xs font-semibold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 shrink-0">ขายแต้ม</span>
+                            <span
+                                class="text-xs font-semibold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 shrink-0">ขายแต้ม</span>
                         </div>
 
                         <!-- SECTION: Honor Beads / คำนวณจากเม็ดความดี (ตราสัญลักษณ์จอมยุทธ) ด้านบนช่องรวม -->
                         <div class="mb-4 p-3 sm:p-3.5 rounded-xl bg-slate-950/80 border border-amber-500/30 space-y-3">
                             <div class="flex items-center justify-between border-b border-slate-800/80 pb-2">
                                 <div class="flex items-center gap-2">
-                                    <img src="badge.avif" alt="ตราสัญลักษณ์จอมยุทธ" class="w-5 h-5 rounded object-contain border border-amber-500/40 bg-slate-900 shadow-sm" onerror="this.style.display='none'">
+                                    <img src="badge.avif" alt="ตราสัญลักษณ์จอมยุทธ"
+                                        class="w-5 h-5 rounded object-contain border border-amber-500/40 bg-slate-900 shadow-sm"
+                                        onerror="this.style.display='none'">
                                     <div>
                                         <h4 class="text-xs font-bold text-amber-300 flex items-center gap-1.5">
                                             <i class="fa-solid fa-certificate text-amber-400 text-[11px]"></i>
                                             <span>คำนวณจากเม็ดความดี (ตราสัญลักษณ์จอมยุทธ)</span>
                                         </h4>
-                                        <p class="text-[10px] text-slate-400">กรอกจำนวนเม็ดเพื่อคำนวณและรวมแต้มให้อัตโนมัติ</p>
+                                        <p class="text-[10px] text-slate-400">
+                                            กรอกจำนวนเม็ดเพื่อคำนวณและรวมแต้มให้อัตโนมัติ</p>
                                     </div>
                                 </div>
                                 <button type="button" onclick="window.clearHonorBeads()" title="ล้างค่าเม็ดความดี"
@@ -531,58 +634,75 @@
                             <!-- Inputs for Bead 70, Bead 80, and Bead 90 -->
                             <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
                                 <!-- เม็ดความดี 70 แต้ม -->
-                                <div class="bg-slate-900/90 p-2.5 rounded-lg border border-slate-800 focus-within:border-amber-500/80 transition">
+                                <div
+                                    class="bg-slate-900/90 p-2.5 rounded-lg border border-slate-800 focus-within:border-amber-500/80 transition">
                                     <div class="flex items-center justify-between gap-1 text-[11px] mb-1">
-                                        <label for="bead70Qty" class="font-semibold text-slate-200 flex items-center gap-1 cursor-pointer whitespace-nowrap">
-                                            <span class="w-5 h-5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 text-[10px] font-black flex items-center justify-center shrink-0">+70</span>
+                                        <label for="bead70Qty"
+                                            class="font-semibold text-slate-200 flex items-center gap-1 cursor-pointer whitespace-nowrap">
+                                            <span
+                                                class="w-5 h-5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 text-[10px] font-black flex items-center justify-center shrink-0">+70</span>
                                             <span>เม็ด 70 แต้ม</span>
                                         </label>
-                                        <span class="text-[11px] text-amber-400 font-bold whitespace-nowrap" id="bead70PointsDisplay">0 แต้ม</span>
+                                        <span class="text-[11px] text-amber-400 font-bold whitespace-nowrap"
+                                            id="bead70PointsDisplay">0 แต้ม</span>
                                     </div>
                                     <div class="relative">
                                         <input type="number" id="bead70Qty" placeholder="0" min="0" step="1"
                                             class="w-full bg-slate-950 border border-slate-700 rounded-lg py-1.5 px-2.5 text-white text-sm font-bold focus:outline-none focus:ring-1 focus:ring-amber-500 pr-10">
-                                        <span class="absolute right-2.5 top-2 text-xs font-medium text-slate-400">เม็ด</span>
+                                        <span
+                                            class="absolute right-2.5 top-2 text-xs font-medium text-slate-400">เม็ด</span>
                                     </div>
                                 </div>
 
                                 <!-- เม็ดความดี 80 แต้ม -->
-                                <div class="bg-slate-900/90 p-2.5 rounded-lg border border-slate-800 focus-within:border-amber-500/80 transition">
+                                <div
+                                    class="bg-slate-900/90 p-2.5 rounded-lg border border-slate-800 focus-within:border-amber-500/80 transition">
                                     <div class="flex items-center justify-between gap-1 text-[11px] mb-1">
-                                        <label for="bead80Qty" class="font-semibold text-slate-200 flex items-center gap-1 cursor-pointer whitespace-nowrap">
-                                            <span class="w-5 h-5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 text-[10px] font-black flex items-center justify-center shrink-0">+80</span>
+                                        <label for="bead80Qty"
+                                            class="font-semibold text-slate-200 flex items-center gap-1 cursor-pointer whitespace-nowrap">
+                                            <span
+                                                class="w-5 h-5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 text-[10px] font-black flex items-center justify-center shrink-0">+80</span>
                                             <span>เม็ด 80 แต้ม</span>
                                         </label>
-                                        <span class="text-[11px] text-amber-400 font-bold whitespace-nowrap" id="bead80PointsDisplay">0 แต้ม</span>
+                                        <span class="text-[11px] text-amber-400 font-bold whitespace-nowrap"
+                                            id="bead80PointsDisplay">0 แต้ม</span>
                                     </div>
                                     <div class="relative">
                                         <input type="number" id="bead80Qty" placeholder="0" min="0" step="1"
                                             class="w-full bg-slate-950 border border-slate-700 rounded-lg py-1.5 px-2.5 text-white text-sm font-bold focus:outline-none focus:ring-1 focus:ring-amber-500 pr-10">
-                                        <span class="absolute right-2.5 top-2 text-xs font-medium text-slate-400">เม็ด</span>
+                                        <span
+                                            class="absolute right-2.5 top-2 text-xs font-medium text-slate-400">เม็ด</span>
                                     </div>
                                 </div>
 
                                 <!-- เม็ดความดี 90 แต้ม -->
-                                <div class="bg-slate-900/90 p-2.5 rounded-lg border border-slate-800 focus-within:border-amber-500/80 transition">
+                                <div
+                                    class="bg-slate-900/90 p-2.5 rounded-lg border border-slate-800 focus-within:border-amber-500/80 transition">
                                     <div class="flex items-center justify-between gap-1 text-[11px] mb-1">
-                                        <label for="bead90Qty" class="font-semibold text-slate-200 flex items-center gap-1 cursor-pointer whitespace-nowrap">
-                                            <span class="w-5 h-5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 text-[10px] font-black flex items-center justify-center shrink-0">+90</span>
+                                        <label for="bead90Qty"
+                                            class="font-semibold text-slate-200 flex items-center gap-1 cursor-pointer whitespace-nowrap">
+                                            <span
+                                                class="w-5 h-5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 text-[10px] font-black flex items-center justify-center shrink-0">+90</span>
                                             <span>เม็ด 90 แต้ม</span>
                                         </label>
-                                        <span class="text-[11px] text-amber-400 font-bold whitespace-nowrap" id="bead90PointsDisplay">0 แต้ม</span>
+                                        <span class="text-[11px] text-amber-400 font-bold whitespace-nowrap"
+                                            id="bead90PointsDisplay">0 แต้ม</span>
                                     </div>
                                     <div class="relative">
                                         <input type="number" id="bead90Qty" placeholder="0" min="0" step="1"
                                             class="w-full bg-slate-950 border border-slate-700 rounded-lg py-1.5 px-2.5 text-white text-sm font-bold focus:outline-none focus:ring-1 focus:ring-amber-500 pr-10">
-                                        <span class="absolute right-2.5 top-2 text-xs font-medium text-slate-400">เม็ด</span>
+                                        <span
+                                            class="absolute right-2.5 top-2 text-xs font-medium text-slate-400">เม็ด</span>
                                     </div>
                                 </div>
                             </div>
 
                             <!-- Additional Honor Points in character (แต้มความดีในตัวเดิม ถ้ามี) & Subtotal badge points -->
-                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-1 text-xs text-slate-400 border-t border-slate-800/60">
+                            <div
+                                class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-1 text-xs text-slate-400 border-t border-slate-800/60">
                                 <div class="flex items-center gap-2">
-                                    <span class="text-[11px] text-slate-400 whitespace-nowrap">แต้มในตัวเดิม (ถ้ามี):</span>
+                                    <span class="text-[11px] text-slate-400 whitespace-nowrap">แต้มในตัวเดิม
+                                        (ถ้ามี):</span>
                                     <div class="relative w-28">
                                         <input type="number" id="baseHonorPoints" placeholder="0" min="0" step="any"
                                             class="w-full bg-slate-900 border border-slate-700 rounded-lg py-1 px-2.5 text-white text-xs font-semibold focus:outline-none focus:border-amber-500 pr-8">
@@ -609,43 +729,57 @@
                                 <div class="relative">
                                     <input type="number" id="honorSellAmount" value="1000" min="0" step="any"
                                         class="w-full bg-slate-950 border border-slate-700 rounded-xl py-2.5 px-4 text-white text-lg font-bold focus:outline-none focus:ring-2 focus:ring-amber-500 pr-16">
-                                    <span class="absolute right-4 top-3 text-xs font-semibold text-slate-400">แต้ม</span>
+                                    <span
+                                        class="absolute right-4 top-3 text-xs font-semibold text-slate-400">แต้ม</span>
                                 </div>
                             </div>
 
                             <!-- Quick preset buttons for sell -->
                             <div class="grid grid-cols-3 sm:flex sm:flex-wrap gap-1.5 pt-1">
-                                <button onclick="window.setHonorSellAmount(1000)" class="px-2 py-1.5 sm:py-1 bg-slate-800 hover:bg-slate-700 rounded-lg text-xs text-slate-300 border border-slate-700 active:scale-95 touch-manipulation text-center transition">1,000</button>
-                                <button onclick="window.setHonorSellAmount(3000)" class="px-2 py-1.5 sm:py-1 bg-slate-800 hover:bg-slate-700 rounded-lg text-xs text-slate-300 border border-slate-700 active:scale-95 touch-manipulation text-center transition">3,000</button>
-                                <button onclick="window.setHonorSellAmount(5000)" class="px-2 py-1.5 sm:py-1 bg-slate-800 hover:bg-slate-700 rounded-lg text-xs text-slate-300 border border-slate-700 active:scale-95 touch-manipulation text-center transition">5,000</button>
-                                <button onclick="window.setHonorSellAmount(10000)" class="px-2 py-1.5 sm:py-1 bg-slate-800 hover:bg-slate-700 rounded-lg text-xs text-slate-300 border border-slate-700 active:scale-95 touch-manipulation text-center transition">10,000</button>
-                                <button onclick="window.setHonorSellAmount(50000)" class="px-2 py-1.5 sm:py-1 bg-slate-800 hover:bg-slate-700 rounded-lg text-xs text-slate-300 border border-slate-700 active:scale-95 touch-manipulation text-center transition">50,000</button>
-                                <button onclick="window.setHonorSellAmount(100000)" class="px-2 py-1.5 sm:py-1 bg-slate-800 hover:bg-slate-700 rounded-lg text-xs text-slate-300 border border-slate-700 active:scale-95 touch-manipulation text-center transition">100,000</button>
+                                <button onclick="window.setHonorSellAmount(1000)"
+                                    class="px-2 py-1.5 sm:py-1 bg-slate-800 hover:bg-slate-700 rounded-lg text-xs text-slate-300 border border-slate-700 active:scale-95 touch-manipulation text-center transition">1,000</button>
+                                <button onclick="window.setHonorSellAmount(3000)"
+                                    class="px-2 py-1.5 sm:py-1 bg-slate-800 hover:bg-slate-700 rounded-lg text-xs text-slate-300 border border-slate-700 active:scale-95 touch-manipulation text-center transition">3,000</button>
+                                <button onclick="window.setHonorSellAmount(5000)"
+                                    class="px-2 py-1.5 sm:py-1 bg-slate-800 hover:bg-slate-700 rounded-lg text-xs text-slate-300 border border-slate-700 active:scale-95 touch-manipulation text-center transition">5,000</button>
+                                <button onclick="window.setHonorSellAmount(10000)"
+                                    class="px-2 py-1.5 sm:py-1 bg-slate-800 hover:bg-slate-700 rounded-lg text-xs text-slate-300 border border-slate-700 active:scale-95 touch-manipulation text-center transition">10,000</button>
+                                <button onclick="window.setHonorSellAmount(50000)"
+                                    class="px-2 py-1.5 sm:py-1 bg-slate-800 hover:bg-slate-700 rounded-lg text-xs text-slate-300 border border-slate-700 active:scale-95 touch-manipulation text-center transition">50,000</button>
+                                <button onclick="window.setHonorSellAmount(100000)"
+                                    class="px-2 py-1.5 sm:py-1 bg-slate-800 hover:bg-slate-700 rounded-lg text-xs text-slate-300 border border-slate-700 active:scale-95 touch-manipulation text-center transition">100,000</button>
                             </div>
                         </div>
                     </div>
 
                     <!-- Result Box Sell -->
-                    <div class="mt-4 sm:mt-5 p-3.5 sm:p-4 rounded-xl bg-slate-950/80 border border-amber-500/40 space-y-3">
+                    <div
+                        class="mt-4 sm:mt-5 p-3.5 sm:p-4 rounded-xl bg-slate-950/80 border border-amber-500/40 space-y-3">
                         <div class="flex items-center justify-between text-xs text-slate-400">
-                            <span class="uppercase tracking-wider font-semibold text-amber-400 text-[11px] sm:text-xs">จำนวนเงินจริงที่ได้รับ</span>
+                            <span
+                                class="uppercase tracking-wider font-semibold text-amber-400 text-[11px] sm:text-xs">จำนวนเงินจริงที่ได้รับ</span>
                             <span class="text-[10px] sm:text-[11px] text-slate-500">คำนวณตามเรทที่ตั้งไว้</span>
                         </div>
 
                         <div class="flex items-baseline justify-between">
                             <span class="text-slate-400 text-xs sm:text-sm">รวมเป็นเงิน:</span>
                             <div class="text-right">
-                                <span class="text-2xl sm:text-4xl font-black text-emerald-400" id="honorSellResultThb">60.00</span>
+                                <span class="text-2xl sm:text-4xl font-black text-emerald-400"
+                                    id="honorSellResultThb">60.00</span>
                                 <span class="text-base sm:text-lg font-bold text-emerald-300 ml-1">บาท</span>
                             </div>
                         </div>
 
                         <!-- Calculation breakdown formula -->
-                        <div class="pt-2 border-t border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-400">
+                        <div
+                            class="pt-2 border-t border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-400">
                             <div class="text-[11px] sm:text-xs">
-                                <span>สูตร: (<span id="calcFormulaPoints" class="text-white font-semibold">1,000</span> ÷ <span id="calcFormulaBase" class="text-white font-semibold">1,000</span>) × <span id="calcFormulaPrice" class="text-white font-semibold">60.00</span> ฿</span>
+                                <span>สูตร: (<span id="calcFormulaPoints" class="text-white font-semibold">1,000</span>
+                                    ÷ <span id="calcFormulaBase" class="text-white font-semibold">1,000</span>) × <span
+                                        id="calcFormulaPrice" class="text-white font-semibold">60.00</span> ฿</span>
                             </div>
-                            <button id="copySellBtn" onclick="window.copyHonorSellText()" class="w-full sm:w-auto px-3 py-1.5 sm:py-1 rounded-lg bg-slate-800 hover:bg-slate-700 active:scale-95 touch-manipulation text-amber-300 border border-amber-500/30 transition flex items-center justify-center gap-1.5 text-xs font-medium">
+                            <button id="copySellBtn" onclick="window.copyHonorSellText()"
+                                class="w-full sm:w-auto px-3 py-1.5 sm:py-1 rounded-lg bg-slate-800 hover:bg-slate-700 active:scale-95 touch-manipulation text-amber-300 border border-amber-500/30 transition flex items-center justify-center gap-1.5 text-xs font-medium">
                                 <i class="fa-regular fa-copy"></i>
                                 <span>คัดลอกข้อความขาย</span>
                             </button>
@@ -654,11 +788,13 @@
                 </div>
 
                 <!-- CALCULATOR B: BUY HONOR POINTS (แปลงเงินบาท ➔ ได้กี่ความดี) -->
-                <div class="bg-slate-900/90 rounded-2xl p-4 sm:p-5 border border-slate-800 flex flex-col justify-between shadow-xl">
+                <div
+                    class="bg-slate-900/90 rounded-2xl p-4 sm:p-5 border border-slate-800 flex flex-col justify-between shadow-xl">
                     <div>
                         <div class="flex items-center justify-between mb-4">
                             <div class="flex items-center space-x-3">
-                                <div class="w-10 h-10 rounded-xl bg-blue-500/20 text-blue-400 flex items-center justify-center font-bold text-lg border border-blue-500/30 shrink-0">
+                                <div
+                                    class="w-10 h-10 rounded-xl bg-blue-500/20 text-blue-400 flex items-center justify-center font-bold text-lg border border-blue-500/30 shrink-0">
                                     <i class="fa-solid fa-wallet"></i>
                                 </div>
                                 <div>
@@ -668,7 +804,8 @@
                                     <p class="text-xs text-slate-400">คำนวณจำนวนแต้มที่จะได้รับตามงบประมาณเงินบาท</p>
                                 </div>
                             </div>
-                            <span class="text-xs font-semibold px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 border border-blue-500/30 shrink-0">รับซื้อ</span>
+                            <span
+                                class="text-xs font-semibold px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 border border-blue-500/30 shrink-0">รับซื้อ</span>
                         </div>
 
                         <!-- Input for Buy Amount -->
@@ -678,7 +815,7 @@
                                     จำนวนงบประมาณเงินจริง (บาท)
                                 </label>
                                 <div class="relative">
-                                    <input type="number" id="honorBuyThb" value="60" min="0" step="any"
+                                    <input type="number" id="honorBuyThb" value="0" min="0" step="any"
                                         class="w-full bg-slate-950 border border-slate-700 rounded-xl py-2.5 px-4 text-white text-lg font-bold focus:outline-none focus:ring-2 focus:ring-blue-500 pr-16">
                                     <span class="absolute right-4 top-3 text-xs font-semibold text-slate-400">บาท</span>
                                 </div>
@@ -686,37 +823,56 @@
 
                             <!-- Quick preset buttons for buy -->
                             <div class="grid grid-cols-3 sm:flex sm:flex-wrap gap-1.5 pt-1">
-                                <button onclick="window.setHonorBuyThb(60)" class="px-2 py-1.5 sm:py-1 bg-slate-800 hover:bg-slate-700 rounded-lg text-xs text-slate-300 border border-slate-700 active:scale-95 touch-manipulation text-center transition">60 ฿</button>
-                                <button onclick="window.setHonorBuyThb(100)" class="px-2 py-1.5 sm:py-1 bg-slate-800 hover:bg-slate-700 rounded-lg text-xs text-slate-300 border border-slate-700 active:scale-95 touch-manipulation text-center transition">100 ฿</button>
-                                <button onclick="window.setHonorBuyThb(180)" class="px-2 py-1.5 sm:py-1 bg-slate-800 hover:bg-slate-700 rounded-lg text-xs text-slate-300 border border-slate-700 active:scale-95 touch-manipulation text-center transition">180 ฿</button>
-                                <button onclick="window.setHonorBuyThb(300)" class="px-2 py-1.5 sm:py-1 bg-slate-800 hover:bg-slate-700 rounded-lg text-xs text-slate-300 border border-slate-700 active:scale-95 touch-manipulation text-center transition">300 ฿</button>
-                                <button onclick="window.setHonorBuyThb(500)" class="px-2 py-1.5 sm:py-1 bg-slate-800 hover:bg-slate-700 rounded-lg text-xs text-slate-300 border border-slate-700 active:scale-95 touch-manipulation text-center transition">500 ฿</button>
-                                <button onclick="window.setHonorBuyThb(1000)" class="px-2 py-1.5 sm:py-1 bg-slate-800 hover:bg-slate-700 rounded-lg text-xs text-slate-300 border border-slate-700 active:scale-95 touch-manipulation text-center transition">1,000 ฿</button>
+                                <button onclick="window.setHonorBuyThb(60)"
+                                    class="px-2 py-1.5 sm:py-1 bg-slate-800 hover:bg-slate-700 rounded-lg text-xs text-slate-300 border border-slate-700 active:scale-95 touch-manipulation text-center transition">60
+                                    ฿</button>
+                                <button onclick="window.setHonorBuyThb(100)"
+                                    class="px-2 py-1.5 sm:py-1 bg-slate-800 hover:bg-slate-700 rounded-lg text-xs text-slate-300 border border-slate-700 active:scale-95 touch-manipulation text-center transition">100
+                                    ฿</button>
+                                <button onclick="window.setHonorBuyThb(180)"
+                                    class="px-2 py-1.5 sm:py-1 bg-slate-800 hover:bg-slate-700 rounded-lg text-xs text-slate-300 border border-slate-700 active:scale-95 touch-manipulation text-center transition">180
+                                    ฿</button>
+                                <button onclick="window.setHonorBuyThb(300)"
+                                    class="px-2 py-1.5 sm:py-1 bg-slate-800 hover:bg-slate-700 rounded-lg text-xs text-slate-300 border border-slate-700 active:scale-95 touch-manipulation text-center transition">300
+                                    ฿</button>
+                                <button onclick="window.setHonorBuyThb(500)"
+                                    class="px-2 py-1.5 sm:py-1 bg-slate-800 hover:bg-slate-700 rounded-lg text-xs text-slate-300 border border-slate-700 active:scale-95 touch-manipulation text-center transition">500
+                                    ฿</button>
+                                <button onclick="window.setHonorBuyThb(1000)"
+                                    class="px-2 py-1.5 sm:py-1 bg-slate-800 hover:bg-slate-700 rounded-lg text-xs text-slate-300 border border-slate-700 active:scale-95 touch-manipulation text-center transition">1,000
+                                    ฿</button>
                             </div>
                         </div>
                     </div>
 
                     <!-- Result Box Buy -->
-                    <div class="mt-4 sm:mt-5 p-3.5 sm:p-4 rounded-xl bg-slate-950/80 border border-blue-500/40 space-y-3">
+                    <div
+                        class="mt-4 sm:mt-5 p-3.5 sm:p-4 rounded-xl bg-slate-950/80 border border-blue-500/40 space-y-3">
                         <div class="flex items-center justify-between text-xs text-slate-400">
-                            <span class="uppercase tracking-wider font-semibold text-blue-400 text-[11px] sm:text-xs">จำนวนค่าความดีที่จะได้รับ</span>
+                            <span
+                                class="uppercase tracking-wider font-semibold text-blue-400 text-[11px] sm:text-xs">จำนวนค่าความดีที่จะได้รับ</span>
                             <span class="text-[10px] sm:text-[11px] text-slate-500">คำนวณตามเรทที่ตั้งไว้</span>
                         </div>
 
                         <div class="flex items-baseline justify-between">
                             <span class="text-slate-400 text-xs sm:text-sm">จะได้รับความดี:</span>
                             <div class="text-right">
-                                <span class="text-2xl sm:text-4xl font-black text-amber-400" id="honorBuyResultPoints">1,000</span>
+                                <span class="text-2xl sm:text-4xl font-black text-amber-400"
+                                    id="honorBuyResultPoints">1,000</span>
                                 <span class="text-base sm:text-lg font-bold text-amber-300 ml-1">แต้ม</span>
                             </div>
                         </div>
 
                         <!-- Calculation breakdown formula -->
-                        <div class="pt-2 border-t border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-400">
+                        <div
+                            class="pt-2 border-t border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-400">
                             <div class="text-[11px] sm:text-xs">
-                                <span>สูตร: (<span id="calcBuyFormulaThb" class="text-white font-semibold">60.00</span> ÷ <span id="calcBuyFormulaPrice" class="text-white font-semibold">60.00</span>) × <span id="calcBuyFormulaBase" class="text-white font-semibold">1,000</span></span>
+                                <span>สูตร: (<span id="calcBuyFormulaThb" class="text-white font-semibold">60.00</span>
+                                    ÷ <span id="calcBuyFormulaPrice" class="text-white font-semibold">60.00</span>) ×
+                                    <span id="calcBuyFormulaBase" class="text-white font-semibold">1,000</span></span>
                             </div>
-                            <button id="copyBuyBtn" onclick="window.copyHonorBuyText()" class="w-full sm:w-auto px-3 py-1.5 sm:py-1 rounded-lg bg-slate-800 hover:bg-slate-700 active:scale-95 touch-manipulation text-blue-300 border border-blue-500/30 transition flex items-center justify-center gap-1.5 text-xs font-medium">
+                            <button id="copyBuyBtn" onclick="window.copyHonorBuyText()"
+                                class="w-full sm:w-auto px-3 py-1.5 sm:py-1 rounded-lg bg-slate-800 hover:bg-slate-700 active:scale-95 touch-manipulation text-blue-300 border border-blue-500/30 transition flex items-center justify-center gap-1.5 text-xs font-medium">
                                 <i class="fa-regular fa-copy"></i>
                                 <span>คัดลอกข้อความรับซื้อ</span>
                             </button>
@@ -740,7 +896,8 @@
                         <thead class="bg-slate-950/80 uppercase text-[11px] text-slate-400 border-b border-slate-800">
                             <tr>
                                 <th class="py-2.5 px-3 sm:px-4 font-semibold whitespace-nowrap">จำนวนแต้มความดี</th>
-                                <th class="py-2.5 px-3 sm:px-4 font-semibold whitespace-nowrap">มูลค่าเงินจริง (บาท)</th>
+                                <th class="py-2.5 px-3 sm:px-4 font-semibold whitespace-nowrap">มูลค่าเงินจริง (บาท)
+                                </th>
                                 <th class="py-2.5 px-3 sm:px-4 font-semibold whitespace-nowrap">เทียบสัดส่วน</th>
                             </tr>
                         </thead>
@@ -753,14 +910,16 @@
         </section>
 
         <!-- SECTION 3: INFLATION COMPARISON FEATURE -->
-        <section id="inflation-section" class="glass-card rounded-2xl p-4 sm:p-6 shadow-xl border-t-4 border-t-amber-500">
+        <section id="inflation-section"
+            class="glass-card rounded-2xl p-4 sm:p-6 shadow-xl border-t-4 border-t-amber-500">
             <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 sm:gap-4 mb-5 sm:mb-6">
                 <div>
                     <h2 class="text-base sm:text-lg font-semibold text-white flex items-center gap-2">
                         <i class="fa-solid fa-chart-line text-amber-400"></i>
                         เปรียบเทียบราคาตั้งขายเมื่อเงิน M เฟ้อ (Old Rate vs New Rate)
                     </h2>
-                    <p class="text-xs sm:text-sm text-slate-400 mt-0.5">เมื่อเรท M ในตลาดลดลง ต้องปรับราคาขายในเกมเพิ่มขึ้นกี่สลึง/กี่ M เพื่อให้ได้เงินจริงเท่าเดิม</p>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-0.5">เมื่อเรท M ในตลาดลดลง
+                        ต้องปรับราคาขายในเกมเพิ่มขึ้นกี่สลึง/กี่ M เพื่อให้ได้เงินจริงเท่าเดิม</p>
                 </div>
             </div>
 
@@ -789,18 +948,22 @@
                 <!-- Comparison Cards -->
                 <div class="md:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                     <!-- Old Price Box -->
-                    <div class="p-3.5 sm:p-4 rounded-xl bg-slate-900/80 border border-slate-800 space-y-1.5 sm:space-y-2">
-                        <div class="text-xs text-slate-400 font-medium">ราคาเดิมในเกม (เรท <span id="dispOldRateText">25</span> บาท)</div>
+                    <div
+                        class="p-3.5 sm:p-4 rounded-xl bg-slate-900/80 border border-slate-800 space-y-1.5 sm:space-y-2">
+                        <div class="text-xs text-slate-400 font-medium">ราคาเดิมในเกม (เรท <span
+                                id="dispOldRateText">25</span> บาท)</div>
                         <div class="text-lg sm:text-xl font-bold text-slate-200" id="oldPriceUnits">400,000 สลึง</div>
                         <div class="text-sm font-semibold text-amber-400" id="oldPriceM">0.40 M</div>
                     </div>
 
                     <!-- New Price Box -->
-                    <div class="p-3.5 sm:p-4 rounded-xl bg-amber-950/30 border border-amber-500/40 space-y-1.5 sm:space-y-2 relative overflow-hidden">
-                        <div class="text-xs text-amber-300 font-medium">ราคาใหม่ที่ต้องปรับขึ้น (เรท <span id="dispNewRateText">20</span> บาท)</div>
+                    <div
+                        class="p-3.5 sm:p-4 rounded-xl bg-amber-950/30 border border-amber-500/40 space-y-1.5 sm:space-y-2 relative overflow-hidden">
+                        <div class="text-xs text-amber-300 font-medium">ราคาใหม่ที่ต้องปรับขึ้น (เรท <span
+                                id="dispNewRateText">20</span> บาท)</div>
                         <div class="text-lg sm:text-xl font-bold text-emerald-400" id="newPriceUnits">500,000 สลึง</div>
                         <div class="text-sm font-semibold text-emerald-300" id="newPriceM">0.50 M</div>
-                        
+
                         <div class="mt-2 pt-2 border-t border-amber-500/30 flex items-center justify-between text-xs">
                             <span class="text-slate-400">ต้องบวกเพิ่ม:</span>
                             <span class="font-bold text-amber-400" id="priceDiffDiff">+100,000 สลึง (+25.00%)</span>
@@ -818,21 +981,28 @@
                         <i class="fa-solid fa-table-list text-emerald-400"></i>
                         ตารางอ้างอิงการตั้งราคาขายในโยกัง (เทียบราคาเงินจริง)
                     </h2>
-                    <p class="text-xs sm:text-sm text-slate-400 mt-0.5">คำนวณอัตโนมัติตามเรทปัจจุบัน: <span class="text-amber-400 font-semibold" id="tableRateNotice">1M = 25 บาท</span></p>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-0.5">คำนวณอัตโนมัติตามเรทปัจจุบัน: <span
+                            class="text-amber-400 font-semibold" id="tableRateNotice">1M = 25 บาท</span></p>
                 </div>
                 <div class="text-xs bg-slate-900 px-3 py-2 rounded-lg border border-slate-800 text-slate-400 shrink-0">
-                    <i class="fa-solid fa-lightbulb text-amber-400 mr-1"></i> ใช้ดูเรทราคากลางสำหรับตั้งร้านในเกมได้ทันที
+                    <i class="fa-solid fa-lightbulb text-amber-400 mr-1"></i>
+                    ใช้ดูเรทราคากลางสำหรับตั้งร้านในเกมได้ทันที
                 </div>
             </div>
 
             <div class="overflow-x-auto rounded-xl border border-slate-800 -mx-1 sm:mx-0">
                 <table class="w-full text-left text-xs sm:text-sm text-slate-300 min-w-[540px] sm:min-w-full">
-                    <thead class="bg-slate-900/90 text-[11px] sm:text-xs uppercase text-slate-400 border-b border-slate-800">
+                    <thead
+                        class="bg-slate-900/90 text-[11px] sm:text-xs uppercase text-slate-400 border-b border-slate-800">
                         <tr>
-                            <th scope="col" class="py-3 px-3 sm:px-6 font-semibold whitespace-nowrap">ราคาเงินจริง (บาท)</th>
-                            <th scope="col" class="py-3 px-3 sm:px-6 font-semibold whitespace-nowrap">ราคาในเกม (สลึง)</th>
-                            <th scope="col" class="py-3 px-3 sm:px-6 font-semibold whitespace-nowrap">ราคาในเกม (หน่วย M)</th>
-                            <th scope="col" class="py-3 px-3 sm:px-6 font-semibold text-right whitespace-nowrap">ตัวอย่างไอเทมโยกังใกล้เคียง</th>
+                            <th scope="col" class="py-3 px-3 sm:px-6 font-semibold whitespace-nowrap">ราคาเงินจริง (บาท)
+                            </th>
+                            <th scope="col" class="py-3 px-3 sm:px-6 font-semibold whitespace-nowrap">ราคาในเกม (สลึง)
+                            </th>
+                            <th scope="col" class="py-3 px-3 sm:px-6 font-semibold whitespace-nowrap">ราคาในเกม (หน่วย
+                                M)</th>
+                            <th scope="col" class="py-3 px-3 sm:px-6 font-semibold text-right whitespace-nowrap">
+                                ตัวอย่างไอเทมโยกังใกล้เคียง</th>
                         </tr>
                     </thead>
                     <tbody id="quickTableBody" class="divide-y divide-slate-800/60 bg-slate-900/40">
@@ -843,8 +1013,7 @@
         </section>
 
         <!-- Floating Back to Top Button -->
-        <button id="backToTopBtn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})"
-            aria-label="กลับสู่ด้านบน"
+        <button id="backToTopBtn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" aria-label="กลับสู่ด้านบน"
             class="fixed bottom-5 right-5 z-40 bg-amber-500/90 hover:bg-amber-500 text-slate-950 w-11 h-11 rounded-full shadow-lg border border-amber-400/50 transition-all duration-300 opacity-0 pointer-events-none translate-y-3 active:scale-90 flex items-center justify-center">
             <i class="fa-solid fa-arrow-up text-sm font-bold"></i>
         </button>
@@ -852,7 +1021,8 @@
     </main>
 
     <!-- Footer -->
-    <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10 sm:mt-12 mb-6 sm:mb-8 text-center text-xs text-slate-500 space-y-1">
+    <footer
+        class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10 sm:mt-12 mb-6 sm:mb-8 text-center text-xs text-slate-500 space-y-1">
         <p>ระบบคำนวณและเทียบราคาเงิน M เกมโยกัง (Yulgang Online Currency & Inflation Converter)</p>
         <p>พัฒนาขึ้นเพื่อความสะดวกของพ่อค้าและผู้เล่นโยกังในการตั้งราคาขายไอเทม</p>
     </footer>
@@ -900,10 +1070,10 @@
         }
 
         // Set Rate function attached to window
-        window.setRate = function(rate) {
+        window.setRate = function (rate) {
             currentRate = parseFloat(rate) || 25;
             document.getElementById('customRate').value = currentRate;
-            
+
             // Update UI Active Preset Style
             document.querySelectorAll('.preset-btn').forEach(btn => {
                 const btnText = btn.querySelector('.font-bold').innerText;
@@ -918,7 +1088,7 @@
         };
 
         // Helper to quick-set Yulgang Item Presets
-        window.setYulgangItem = function(name, cost) {
+        window.setYulgangItem = function (name, cost) {
             document.getElementById('itemNameInput').value = name;
             document.getElementById('itemCostInput').value = cost;
             document.getElementById('itemQtyInput').value = 1;
@@ -926,13 +1096,13 @@
         };
 
         // Set THB Input helper attached to window
-        window.setThbInput = function(val) {
+        window.setThbInput = function (val) {
             document.getElementById('thbInput').value = val;
             updateCalc1();
         };
 
         // Set Game M Input helper attached to window
-        window.setGameMInput = function(mVal) {
+        window.setGameMInput = function (mVal) {
             document.getElementById('gameMInput').value = mVal;
             document.getElementById('gameUnitsInput').value = mVal * 1000000;
             updateGameToThb();
@@ -1094,7 +1264,7 @@
         }
 
         // Preset Honor Rate
-        window.setHonorPreset = function(price, base) {
+        window.setHonorPreset = function (price, base) {
             document.getElementById('honorRatePrice').value = price;
             document.getElementById('honorRateBase').value = base || 1000;
 
@@ -1159,7 +1329,7 @@
         }
 
         // Clear honor beads
-        window.clearHonorBeads = function() {
+        window.clearHonorBeads = function () {
             HONOR_BEAD_VALUES.forEach(val => {
                 const qtyEl = document.getElementById(`bead${val}Qty`);
                 if (qtyEl) qtyEl.value = '';
@@ -1181,7 +1351,7 @@
         };
 
         // Quick set honor sell amount
-        window.setHonorSellAmount = function(amount) {
+        window.setHonorSellAmount = function (amount) {
             document.getElementById('honorSellAmount').value = amount;
             const noticeEl = document.getElementById('sellFormulaNotice');
             if (noticeEl) noticeEl.innerText = '';
@@ -1189,13 +1359,13 @@
         };
 
         // Quick set honor buy THB
-        window.setHonorBuyThb = function(thb) {
+        window.setHonorBuyThb = function (thb) {
             document.getElementById('honorBuyThb').value = thb;
             updateHonorBuyCalc();
         };
 
         // Copy sell text
-        window.copyHonorSellText = function() {
+        window.copyHonorSellText = function () {
             const pts = formatNumber(parseFloat(document.getElementById('honorSellAmount').value) || 0, 0);
             const thb = document.getElementById('honorSellResultThb').innerText;
             const price = document.getElementById('honorRatePrice').value;
@@ -1220,7 +1390,7 @@
         };
 
         // Copy buy text
-        window.copyHonorBuyText = function() {
+        window.copyHonorBuyText = function () {
             const thb = formatNumber(parseFloat(document.getElementById('honorBuyThb').value) || 0, 2);
             const pts = document.getElementById('honorBuyResultPoints').innerText;
             const price = document.getElementById('honorRatePrice').value;
@@ -1241,7 +1411,7 @@
         function updateAllCalculations() {
             document.getElementById('currentRateDisplay').innerText = currentRate;
             document.getElementById('oneMToThbDisplay').innerText = currentRate;
-            
+
             const unitsPerThb = 1000000 / currentRate;
             document.getElementById('thbToOneUnitDisplay').innerText = formatNumber(unitsPerThb, 0);
 
@@ -1255,9 +1425,9 @@
         }
 
         // Initialize App on DOM Load
-        window.addEventListener('DOMContentLoaded', function() {
+        window.addEventListener('DOMContentLoaded', function () {
             // Event listener for custom rate input
-            document.getElementById('customRate').addEventListener('input', function(e) {
+            document.getElementById('customRate').addEventListener('input', function (e) {
                 const val = parseFloat(e.target.value);
                 if (val > 0) {
                     currentRate = val;
@@ -1275,8 +1445,8 @@
 
             // Event listeners for inputs
             document.getElementById('thbInput').addEventListener('input', updateCalc1);
-            document.getElementById('gameMInput').addEventListener('input', function() { updateGameToThb('m'); });
-            document.getElementById('gameUnitsInput').addEventListener('input', function() { updateGameToThb('units'); });
+            document.getElementById('gameMInput').addEventListener('input', function () { updateGameToThb('m'); });
+            document.getElementById('gameUnitsInput').addEventListener('input', function () { updateGameToThb('units'); });
             document.getElementById('itemNameInput').addEventListener('input', updateCalc2);
             document.getElementById('itemCostInput').addEventListener('input', updateCalc2);
             document.getElementById('itemQtyInput').addEventListener('input', updateCalc2);
@@ -1293,16 +1463,16 @@
             if (baseHonorInput) baseHonorInput.addEventListener('input', updateBeadCalculations);
 
             // Event listeners for Honor Points inputs
-            document.getElementById('honorSellAmount').addEventListener('input', function() {
+            document.getElementById('honorSellAmount').addEventListener('input', function () {
                 const noticeEl = document.getElementById('sellFormulaNotice');
                 if (noticeEl) noticeEl.innerText = '(กรอกแต้มเอง)';
                 updateHonorCalc();
             });
-            document.getElementById('honorRatePrice').addEventListener('input', function() {
+            document.getElementById('honorRatePrice').addEventListener('input', function () {
                 updateHonorCalc();
                 updateHonorBuyCalc();
             });
-            document.getElementById('honorRateBase').addEventListener('input', function() {
+            document.getElementById('honorRateBase').addEventListener('input', function () {
                 updateHonorCalc();
                 updateHonorBuyCalc();
             });
@@ -1311,7 +1481,7 @@
             // Back to Top button show/hide on scroll
             const backToTopBtn = document.getElementById('backToTopBtn');
             if (backToTopBtn) {
-                window.addEventListener('scroll', function() {
+                window.addEventListener('scroll', function () {
                     if (window.scrollY > 300) {
                         backToTopBtn.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-3');
                         backToTopBtn.classList.add('opacity-100', 'translate-y-0');
@@ -1327,4 +1497,5 @@
         });
     </script>
 </body>
+
 </html>
