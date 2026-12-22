@@ -638,8 +638,8 @@
                                 </button>
                             </div>
 
-                            <!-- Inputs for Bead 70, Bead 80, and Bead 90 -->
-                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                            <!-- Inputs for Bead 70, Bead 80, Bead 90, and Bead 100 -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                                 <!-- เม็ดความดี 70 แต้ม -->
                                 <div
                                     class="bg-slate-900/90 p-2.5 rounded-lg border border-slate-800 focus-within:border-amber-500/80 transition">
@@ -697,6 +697,27 @@
                                     </div>
                                     <div class="relative">
                                         <input type="number" id="bead90Qty" placeholder="0" min="0" step="1"
+                                            class="w-full bg-slate-950 border border-slate-700 rounded-lg py-1.5 px-2.5 text-white text-sm font-bold focus:outline-none focus:ring-1 focus:ring-amber-500 pr-10">
+                                        <span
+                                            class="absolute right-2.5 top-2 text-xs font-medium text-slate-400">เม็ด</span>
+                                    </div>
+                                </div>
+
+                                <!-- เม็ดความดี 100 แต้ม -->
+                                <div
+                                    class="bg-slate-900/90 p-2.5 rounded-lg border border-slate-800 focus-within:border-amber-500/80 transition">
+                                    <div class="flex items-center justify-between gap-1 text-[11px] mb-1">
+                                        <label for="bead100Qty"
+                                            class="font-semibold text-slate-200 flex items-center gap-1 cursor-pointer whitespace-nowrap">
+                                            <span
+                                                class="min-w-[1.5rem] h-5 px-1 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 text-[10px] font-black flex items-center justify-center shrink-0">+100</span>
+                                            <span>เม็ด 100 แต้ม</span>
+                                        </label>
+                                        <span class="text-[11px] text-amber-400 font-bold whitespace-nowrap"
+                                            id="bead100PointsDisplay">0 แต้ม</span>
+                                    </div>
+                                    <div class="relative">
+                                        <input type="number" id="bead100Qty" placeholder="0" min="0" step="1"
                                             class="w-full bg-slate-950 border border-slate-700 rounded-lg py-1.5 px-2.5 text-white text-sm font-bold focus:outline-none focus:ring-1 focus:ring-amber-500 pr-10">
                                         <span
                                             class="absolute right-2.5 top-2 text-xs font-medium text-slate-400">เม็ด</span>
@@ -1290,7 +1311,7 @@
             updateHonorBuyCalc();
         };
 
-        const HONOR_BEAD_VALUES = [70, 80, 90];
+        const HONOR_BEAD_VALUES = [70, 80, 90, 100];
 
         // Calculate beads and update total points
         function updateBeadCalculations() {
@@ -1378,14 +1399,7 @@
             const thb = document.getElementById('honorSellResultThb').innerText;
             const price = document.getElementById('honorRatePrice').value;
             const base = formatNumber(parseFloat(document.getElementById('honorRateBase').value) || 1000, 0);
-
-            const beadDetails = HONOR_BEAD_VALUES
-                .map(val => ({ val, qty: parseFloat(document.getElementById(`bead${val}Qty`)?.value) || 0 }))
-                .filter(item => item.qty > 0)
-                .map(item => `เม็ด ${item.val}x${item.qty}`);
-            const beadDetail = beadDetails.length > 0 ? ` [${beadDetails.join(', ')}]` : '';
-
-            const text = `[โยกัง] ขายค่าความดี ${pts} แต้ม${beadDetail} (เรท ${price}฿ / ${base} แต้ม) รวม = ${thb} บาท`;
+            const text = `[โยกัง] ขายค่าความดี ${pts} แต้ม (เรท ${price}฿ / ${base} แต้ม) รวม = ${thb} บาท`;
 
             if (navigator.clipboard && navigator.clipboard.writeText) {
                 navigator.clipboard.writeText(text).then(() => {
